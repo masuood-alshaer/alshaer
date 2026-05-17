@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة إدارة عائلة الشاعر</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+    :root {
+      --blue: #1765ad;
+      --blue-dark: #0b3f78;
+      --green: #15945f;
+      --red: #d71920;
+      --gold: #f3cf57;
+      --text: #14304a;
+      --muted: #6f8091;
+      --line: #dce8f2;
+      --shadow: 0 18px 45px rgba(13, 61, 112, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Cairo", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(243, 207, 87, 0.25), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(21, 148, 95, 0.16), transparent 35%),
+        linear-gradient(135deg, #f4f9ff 0%, #fffaf0 100%);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 800;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .login-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: min(1000px, 100%);
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(23, 101, 173, 0.14);
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-side {
+      padding: 42px;
+      color: white;
+      background:
+        linear-gradient(135deg, rgba(11, 63, 120, .96), rgba(23, 101, 173, .91)),
+        radial-gradient(circle at 20% 20%, rgba(243, 207, 87, .8), transparent 34%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-side::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 18px solid rgba(255, 255, 255, .10);
+      left: -90px;
+      top: -70px;
+    }
+
+    .brand-side::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: rgba(21, 148, 95, .25);
+      right: -70px;
+      bottom: -70px;
+    }
+
+    .logo-box {
+      width: 120px;
+      height: 120px;
+      background: white;
+      border-radius: 50%;
+      padding: 7px;
+      box-shadow: 0 16px 34px rgba(0,0,0,.22);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--blue-dark);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand-side h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .brand-side p {
+      position: relative;
+      z-index: 2;
+      margin: 18px 0 0;
+      line-height: 2;
+      color: #eef7ff;
+      font-size: 17px;
+      max-width: 550px;
+    }
+
+    .color-stripes {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .color-stripes span {
+      width: 58px;
+      height: 8px;
+      border-radius: 50px;
+      display: block;
+    }
+
+    .login-form-side {
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-form-side h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      color: var(--blue-dark);
+      font-weight: 900;
+    }
+
+    .login-form-side p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      color: #31536d;
+      font-weight: 800;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      background: #fbfdff;
+      color: var(--text);
+      outline: none;
+      transition: .2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(23,101,173,.11);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: white;
+      box-shadow: 0 12px 28px rgba(23,101,173,.25);
+    }
+
+    .login-note {
+      margin-top: 16px;
+      background: #f4f9ff;
+      border: 1px dashed #bad3ea;
+      color: #557085;
+      padding: 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .error-msg {
+      color: var(--red);
+      margin-top: 12px;
+      font-weight: 800;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 285px 1fr;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, var(--blue-dark), var(--blue));
+      color: white;
+      padding: 22px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+
+    .side-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255,255,255,.16);
+      margin-bottom: 18px;
+    }
+
+    .mini-logo {
+      width: 58px;
+      height: 58px;
+      background: white;
+      border-radius: 50%;
+      padding: 5px;
+      overflow: hidden;
+      color: var(--blue-dark);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .mini-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .side-logo strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .side-logo span {
+      color: #d8edff;
+      font-size: 12px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      color: white;
+      background: rgba(255,255,255,.09);
+      text-align: right;
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+      background: white;
+      color: var(--blue-dark);
+      transform: none;
+    }
+
+    .logout-btn {
+      background: rgba(215, 25, 32, .92);
+      margin-top: 18px;
+    }
+
+    .content {
+      padding: 26px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(23,101,173,.10);
+      border-radius: 24px;
+      padding: 18px 22px;
+      box-shadow: 0 10px 28px rgba(13,61,112,.07);
+    }
+
+    .topbar h2 {
+      margin: 0;
+      color: var(--blue-dark);
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .topbar p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .hero-panel {
+      border-radius: 30px;
+      padding: 28px;
+      margin-bottom: 22px;
+      color: white;
+      background:
+        linear-gradient(135deg, rgba(11,63,120,.95), rgba(23,101,173,.87)),
+        radial-gradient(circle at left, rgba(243,207,87,.50), transparent 35%);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+    }
+
+    .hero-panel p {
+      margin: 10px 0 0;
+      color: #eef7ff;
+      line-height: 1.9;
+      max-width: 800px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(13,61,112,.08);
+      border: 1px solid rgba(23,101,173,.10);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--blue);
+    }
+
+    .stat-card.green::before { background: var(--green); }
+    .stat-card.red::before { background: var(--red); }
+    .stat-card.gold::before { background: var(--gold); }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--blue-dark);
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 26px;
+      padding: 22px;
+      border: 1px solid rgba(23,101,173,.10);
+      box-shadow: 0 12px 28px rgba(13,61,112,.08);
+    }
+
+    .panel h3 {
+      margin: 0 0 16px;
+      color: var(--blue-dark);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 160px 150px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-branches {
+      display: grid;
+      grid-template-columns: 1fr 210px 190px;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 14px;
+      border-radius: 20px;
+      background: #f8fbff;
+      border: 1px solid #e3edf6;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--green), #0f744b);
+      color: white;
+      border-radius: 16px;
+      padding: 13px;
+    }
+
+    .secondary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: white;
+      border-radius: 16px;
+      padding: 13px;
+    }
+
+    .gold {
+      background: linear-gradient(135deg, var(--gold), #d4a91b);
+      color: #4b3600;
+      border-radius: 16px;
+      padding: 13px;
+    }
+
+    .danger {
+      background: #fff0f0;
+      color: var(--red);
+      border: 1px solid #ffd0d0;
+      border-radius: 16px;
+      padding: 13px;
+    }
+
+    .light {
+      background: #f2f8ff;
+      color: var(--blue-dark);
+      border: 1px solid #d7e8f7;
+      border-radius: 16px;
+      padding: 13px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid #e7eef5;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1000px;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th, td {
+      padding: 13px;
+      text-align: right;
+      border-bottom: 1px solid #edf2f6;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: linear-gradient(180deg, #f4f9ff, #eef7ff);
+      color: var(--blue-dark);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #fbfdff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #e9f6ff;
+      color: var(--blue-dark);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .badge.green {
+      background: #e9f9f1;
+      color: #0f744b;
+    }
+
+    .badge.gold {
+      background: #fff7da;
+      color: #8a6500;
+    }
+
+    .actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .actions button {
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px;
+      color: var(--muted);
+      background: #fbfdff;
+      border-radius: 18px;
+      border: 1px dashed #cfdde7;
+      line-height: 1.8;
+    }
+
+    .event-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .event-card {
+      border: 1px solid #e3edf6;
+      border-radius: 20px;
+      padding: 16px;
+      background: #fbfdff;
+      display: grid;
+      gap: 6px;
+    }
+
+    .event-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .event-card h4 {
+      margin: 0;
+      color: var(--blue-dark);
+      font-size: 18px;
+    }
+
+    .event-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 980px) {
+      .login-card,
+      .app,
+      .grid-2,
+      .stats,
+      .toolbar,
+      .toolbar-branches,
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        min-height: auto;
+      }
+
+      .content {
+        padding: 16px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="brand-side">
+        <div class="logo-box">
+          <img src="logo.png" alt="شعار عائلة الشاعر" onerror="this.remove(); this.parentElement.innerHTML='عائلة<br>الشاعر';" />
+        </div>
+
+        <h1>منصة عائلة الشاعر</h1>
+        <p>
+          نظام رسمي لحفظ بيانات الأسر، تنظيم الفروع، تسجيل المناسبات،
+          وتصدير كشوفات Excel حسب الفرع أو لجميع العائلة.
+        </p>
+
+        <div class="color-stripes">
+          <span style="background: var(--blue)"></span>
+          <span style="background: var(--green)"></span>
+          <span style="background: var(--red)"></span>
+          <span style="background: var(--gold)"></span>
+        </div>
+      </div>
+
+      <div class="login-form-side">
+        <h2>تسجيل الدخول</h2>
+        <p>ادخل بيانات المسؤول للدخول إلى لوحة التحكم.</p>
+
+        <form id="loginForm">
+          <div class="field">
+            <label>البريد الإلكتروني</label>
+            <input id="loginEmail" type="email" placeholder="admin@family.com" required />
+          </div>
+
+          <div class="field">
+            <label>كلمة المرور</label>
+            <input id="loginPassword" type="password" placeholder="••••••••" required />
+          </div>
+
+          <button class="main-btn" type="submit">دخول لوحة التحكم</button>
+          <div id="loginError" class="error-msg hidden">بيانات الدخول غير صحيحة</div>
+        </form>
+
+        <div class="login-note">
+          بيانات الدخول:<br>
+          البريد: <strong>admin@family.com</strong><br>
+          كلمة المرور: <strong>123456</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appShell" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-logo">
+        <div class="mini-logo">
+          <img src="logo.png" alt="الشعار" onerror="this.remove(); this.parentElement.innerHTML='الشاعر';" />
+        </div>
+        <div>
+          <strong>عائلة الشاعر</strong>
+          <span>لوحة الإدارة الرسمية</span>
+        </div>
+      </div>
+
+      <button class="nav-btn active" onclick="showSection('dashboard', this)">📊 لوحة التحكم</button>
+      <button class="nav-btn" onclick="showSection('members', this)">👥 إدارة الأسر</button>
+      <button class="nav-btn" onclick="showSection('events', this)">🎉 المناسبات</button>
+      <button class="nav-btn" onclick="showSection('reports', this)">📁 التقارير والتصدير</button>
+      <button class="nav-btn logout-btn" onclick="logout()">تسجيل الخروج</button>
+    </aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div>
+          <h2 id="pageTitle">لوحة التحكم</h2>
+          <p>إدارة بيانات العائلة بطريقة سهلة ومنظمة</p>
+        </div>
+        <button class="gold" onclick="exportMembersToExcel()">تصدير جميع البيانات Excel</button>
+      </div>
+
+      <section id="dashboard" class="section active">
+        <div class="hero-panel">
+          <h1>أهلًا بك في سجل عائلة الشاعر</h1>
+          <p>
+            احفظ بيانات الأسر، صنّفهم حسب الفروع، سجل المناسبات،
+            واستخرج ملف Excel لفرع معين فقط أو لجميع الفروع.
+          </p>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <span>إجمالي السجلات</span>
+            <strong id="totalCount">0</strong>
+          </div>
+
+          <div class="stat-card green">
+            <span>إجمالي أفراد الأسر</span>
+            <strong id="familyMembersCount">0</strong>
+          </div>
+
+          <div class="stat-card gold">
+            <span>عدد الفروع</span>
+            <strong id="branchesCount">0</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>عدد المناسبات</span>
+            <strong id="eventsCount">0</strong>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>آخر السجلات المضافة</h3>
+            <div id="latestMembers" class="event-list"></div>
+          </div>
+
+          <div class="panel">
+            <h3>آخر المناسبات</h3>
+            <div id="latestEvents" class="event-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="members" class="section">
+        <div class="grid-2">
+          <aside class="panel">
+            <h3 id="memberFormTitle">إضافة سجل جديد</h3>
+
+            <form id="memberForm" class="form-grid">
+              <input type="hidden" id="editMemberId" />
+
+              <div class="field">
+                <label>الاسم كامل</label>
+                <input id="fullName" type="text" placeholder="مثال: محمد أحمد الشاعر" required />
+              </div>
+
+              <div class="field">
+                <label>رقم الهوية</label>
+                <input id="nationalId" type="text" placeholder="مثال: 9 أرقام" required />
+              </div>
+
+              <div class="field">
+                <label>عدد أفراد الأسرة</label>
+                <input id="familyCount" type="number" min="1" placeholder="مثال: 6" required />
+              </div>
+
+              <div class="field">
+                <label>اسم الزوجة</label>
+                <input id="wifeName" type="text" placeholder="مثال: اسم الزوجة" />
+              </div>
+
+              <div class="field">
+                <label>رقم هوية الزوجة</label>
+                <input id="wifeId" type="text" placeholder="مثال: 9 أرقام" />
+              </div>
+
+              <div class="field">
+                <label>رقم التواصل</label>
+                <input id="phone" type="text" placeholder="مثال: 059xxxxxxx" required />
+              </div>
+
+              <div class="field">
+                <label>اسم الفرع</label>
+                <input id="branch" type="text" placeholder="مثال: فرع البراغمة" required />
+              </div>
+
+              <div class="btn-row">
+                <button class="primary" type="submit">حفظ السجل</button>
+                <button class="light" type="button" onclick="resetMemberForm()">تفريغ</button>
+              </div>
+            </form>
+          </aside>
+
+          <section class="panel">
+            <h3>قائمة بيانات العائلة</h3>
+
+            <div class="toolbar-branches">
+              <select id="exportBranchSelect">
+                <option value="all">تصدير كل الفروع</option>
+              </select>
+
+              <button class="gold" onclick="exportSelectedBranchToExcel()">تحميل Excel حسب الفرع</button>
+              <button class="secondary" onclick="exportMembersToExcel()">تحميل الكل Excel</button>
+            </div>
+
+            <div class="toolbar">
+              <input id="memberSearch" type="search" placeholder="بحث بالاسم، الهوية، رقم التواصل، الفرع..." oninput="renderMembers()" />
+
+              <select id="branchQuickFilter" onchange="renderMembers()">
+                <option value="all">عرض كل الفروع</option>
+              </select>
+
+              <button class="secondary" onclick="exportFilteredMembersToExcel()">تصدير المعروض</button>
+            </div>
+
+            <div class="toolbar">
+              <input id="branchFilter" type="search" placeholder="فلترة حسب الفرع، مثال: البراغمة" oninput="renderMembers()" />
+
+              <button class="light" onclick="downloadBackup()">نسخة احتياطية</button>
+              <button class="danger" onclick="deleteAllMembers()">حذف السجلات</button>
+            </div>
+
+            <div id="membersTable"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="events" class="section">
+        <div class="grid-2">
+          <aside class="panel">
+            <h3 id="eventFormTitle">إضافة مناسبة</h3>
+
+            <form id="eventForm" class="form-grid">
+              <input type="hidden" id="editEventId" />
+
+              <div class="field">
+                <label>عنوان المناسبة</label>
+                <input id="eventTitle" type="text" placeholder="مثال: تهنئة بالنجاح" required />
+              </div>
+
+              <div class="two-cols">
+                <div class="field">
+                  <label>نوع المناسبة</label>
+                  <select id="eventType">
+                    <option>أفراح</option>
+                    <option>نجاح</option>
+                    <option>مولود جديد</option>
+                    <option>سلامة</option>
+                    <option>عزاء</option>
+                    <option>اجتماع عائلي</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>التاريخ</label>
+                  <input id="eventDate" type="date" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>اسم الشخص / العائلة</label>
+                <input id="eventPerson" type="text" placeholder="الاسم المرتبط بالمناسبة" />
+              </div>
+
+              <div class="field">
+                <label>المكان</label>
+                <input id="eventPlace" type="text" placeholder="مثال: خانيونس" />
+              </div>
+
+              <div class="field">
+                <label>الوصف</label>
+                <textarea id="eventDescription" placeholder="تفاصيل المناسبة"></textarea>
+              </div>
+
+              <div class="btn-row">
+                <button class="primary" type="submit">حفظ المناسبة</button>
+                <button class="light" type="button" onclick="resetEventForm()">تفريغ</button>
+              </div>
+            </form>
+          </aside>
+
+          <section class="panel">
+            <h3>سجل المناسبات</h3>
+
+            <div class="toolbar" style="grid-template-columns: 1fr 200px;">
+              <input id="eventSearch" type="search" placeholder="بحث في المناسبات..." oninput="renderEvents()" />
+              <button class="secondary" onclick="exportEventsToExcel()">تصدير المناسبات Excel</button>
+            </div>
+
+            <div id="eventsList" class="event-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="reports" class="section">
+        <div class="panel">
+          <h3>التقارير والتصدير</h3>
+
+          <p style="color: var(--muted); line-height: 1.9; margin-top: -6px;">
+            من هنا يمكنك تصدير كل بيانات العائلة، أو تصدير فرع محدد فقط،
+            أو حفظ نسخة احتياطية كاملة.
+          </p>
+
+          <div class="toolbar-branches">
+            <select id="reportBranchSelect">
+              <option value="all">كل الفروع</option>
+            </select>
+
+            <button class="gold" onclick="exportReportBranchToExcel()">تصدير الفرع المحدد</button>
+            <button class="secondary" onclick="exportMembersToExcel()">تصدير كل البيانات</button>
+          </div>
+
+          <div class="stats">
+            <button class="secondary" onclick="exportMembersToExcel()">تصدير كل السجلات</button>
+            <button class="primary" onclick="exportEventsToExcel()">تصدير المناسبات</button>
+            <button class="gold" onclick="downloadBackup()">تحميل نسخة احتياطية</button>
+            <button class="danger" onclick="clearAllData()">حذف جميع البيانات</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <script>
+    const ADMIN_EMAIL = "admin@family.com";
+    const ADMIN_PASSWORD = "123456";
+
+    const MEMBERS_KEY = "alshaer_family_records_v5";
+    const EVENTS_KEY = "alshaer_family_events_v5";
+    const SESSION_KEY = "alshaer_family_logged_in";
+
+    let members = JSON.parse(localStorage.getItem(MEMBERS_KEY) || "[]");
+    let events = JSON.parse(localStorage.getItem(EVENTS_KEY) || "[]");
+
+    const loginPage = document.getElementById("loginPage");
+    const appShell = document.getElementById("appShell");
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+        localStorage.setItem(SESSION_KEY, "true");
+        openApp();
+      } else {
+        document.getElementById("loginError").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("memberForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const editId = value("editMemberId");
+
+      const member = {
+        id: editId || Date.now().toString(),
+        fullName: value("fullName"),
+        nationalId: value("nationalId"),
+        familyCount: value("familyCount"),
+        wifeName: value("wifeName"),
+        wifeId: value("wifeId"),
+        phone: value("phone"),
+        branch: value("branch"),
+        createdAt: new Date().toLocaleString("ar")
+      };
+
+      if (!member.fullName) {
+        alert("يرجى إدخال الاسم كامل");
+        return;
+      }
+
+      if (!member.nationalId) {
+        alert("يرجى إدخال رقم الهوية");
+        return;
+      }
+
+      if (!member.familyCount || Number(member.familyCount) <= 0) {
+        alert("يرجى إدخال عدد أفراد الأسرة بشكل صحيح");
+        return;
+      }
+
+      if (!member.phone) {
+        alert("يرجى إدخال رقم التواصل");
+        return;
+      }
+
+      if (!member.branch) {
+        alert("يرجى إدخال اسم الفرع حتى تستطيع التصدير حسب الفرع");
+        return;
+      }
+
+      if (editId) {
+        members = members.map(item => item.id === editId ? member : item);
+      } else {
+        members.unshift(member);
+      }
+
+      saveMembers();
+      resetMemberForm();
+      renderAll();
+    });
+
+    document.getElementById("eventForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const editId = value("editEventId");
+
+      const event = {
+        id: editId || Date.now().toString(),
+        title: value("eventTitle"),
+        type: value("eventType"),
+        date: value("eventDate"),
+        person: value("eventPerson"),
+        place: value("eventPlace"),
+        description: value("eventDescription"),
+        createdAt: new Date().toLocaleString("ar")
+      };
+
+      if (!event.title) {
+        alert("يرجى إدخال عنوان المناسبة");
+        return;
+      }
+
+      if (editId) {
+        events = events.map(item => item.id === editId ? event : item);
+      } else {
+        events.unshift(event);
+      }
+
+      saveEvents();
+      resetEventForm();
+      renderAll();
+    });
+
+    function openApp() {
+      loginPage.classList.add("hidden");
+      appShell.classList.remove("hidden");
+      renderAll();
+    }
+
+    function logout() {
+      localStorage.removeItem(SESSION_KEY);
+      appShell.classList.add("hidden");
+      loginPage.classList.remove("hidden");
+    }
+
+    function showSection(sectionId, btn) {
+      document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+      });
+
+      document.getElementById(sectionId).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(button => {
+        button.classList.remove("active");
+      });
+
+      btn.classList.add("active");
+
+      const titles = {
+        dashboard: "لوحة التحكم",
+        members: "إدارة الأسر",
+        events: "المناسبات",
+        reports: "التقارير والتصدير"
+      };
+
+      document.getElementById("pageTitle").textContent = titles[sectionId];
+      renderAll();
+    }
+
+    function value(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function setValue(id, val) {
+      document.getElementById(id).value = val || "";
+    }
+
+    function saveMembers() {
+      localStorage.setItem(MEMBERS_KEY, JSON.stringify(members));
+    }
+
+    function saveEvents() {
+      localStorage.setItem(EVENTS_KEY, JSON.stringify(events));
+    }
+
+    function renderAll() {
+      renderStats();
+      renderMembers();
+      renderEvents();
+      renderDashboardLists();
+      renderBranchSelects();
+    }
+
+    function renderStats() {
+      const branches = getBranches();
+      const totalFamilyMembers = members.reduce((sum, item) => {
+        return sum + (Number(item.familyCount) || 0);
+      }, 0);
+
+      document.getElementById("totalCount").textContent = members.length;
+      document.getElementById("familyMembersCount").textContent = totalFamilyMembers;
+      document.getElementById("branchesCount").textContent = branches.length;
+      document.getElementById("eventsCount").textContent = events.length;
+    }
+
+    function getBranches() {
+      return [...new Set(members.map(m => m.branch).filter(Boolean))].sort();
+    }
+
+    function renderBranchSelects() {
+      const branches = getBranches();
+
+      const selects = [
+        document.getElementById("exportBranchSelect"),
+        document.getElementById("reportBranchSelect"),
+        document.getElementById("branchQuickFilter")
+      ];
+
+      selects.forEach(select => {
+        const currentValue = select.value;
+
+        if (select.id === "branchQuickFilter") {
+          select.innerHTML = `<option value="all">عرض كل الفروع</option>`;
+        } else {
+          select.innerHTML = `<option value="all">كل الفروع</option>`;
+        }
+
+        branches.forEach(branch => {
+          const option = document.createElement("option");
+          option.value = branch;
+          option.textContent = branch;
+          select.appendChild(option);
+        });
+
+        if ([...select.options].some(option => option.value === currentValue)) {
+          select.value = currentValue;
+        }
+      });
+    }
+
+    function getFilteredMembers() {
+      const search = value("memberSearch").toLowerCase();
+      const branchTextFilter = value("branchFilter").toLowerCase();
+      const branchSelectFilter = document.getElementById("branchQuickFilter").value;
+
+      return members.filter(m => {
+        const text = `
+          ${m.fullName}
+          ${m.nationalId}
+          ${m.familyCount}
+          ${m.wifeName}
+          ${m.wifeId}
+          ${m.phone}
+          ${m.branch}
+        `.toLowerCase();
+
+        const matchSearch = !search || text.includes(search);
+        const matchBranchText = !branchTextFilter || (m.branch || "").toLowerCase().includes(branchTextFilter);
+        const matchBranchSelect = branchSelectFilter === "all" || m.branch === branchSelectFilter;
+
+        return matchSearch && matchBranchText && matchBranchSelect;
+      });
+    }
+
+    function renderMembers() {
+      const wrapper = document.getElementById("membersTable");
+      const list = getFilteredMembers();
+
+      if (!list.length) {
+        wrapper.innerHTML = `<div class="empty">لا توجد بيانات حتى الآن.</div>`;
+        return;
+      }
+
+      wrapper.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم كامل</th>
+                <th>رقم الهوية</th>
+                <th>عدد أفراد الأسرة</th>
+                <th>اسم الزوجة</th>
+                <th>رقم هوية الزوجة</th>
+                <th>رقم التواصل</th>
+                <th>اسم الفرع</th>
+                <th>تاريخ الإدخال</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${list.map(m => `
+                <tr>
+                  <td><strong>${escapeHtml(m.fullName)}</strong></td>
+                  <td>${escapeHtml(m.nationalId || "-")}</td>
+                  <td><span class="badge green">${escapeHtml(m.familyCount || "-")}</span></td>
+                  <td>${escapeHtml(m.wifeName || "-")}</td>
+                  <td>${escapeHtml(m.wifeId || "-")}</td>
+                  <td>${escapeHtml(m.phone || "-")}</td>
+                  <td><span class="badge">${escapeHtml(m.branch || "-")}</span></td>
+                  <td>${escapeHtml(m.createdAt || "-")}</td>
+                  <td>
+                    <div class="actions">
+                      <button class="light" onclick="editMember('${m.id}')">تعديل</button>
+                      <button class="danger" onclick="deleteMember('${m.id}')">حذف</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function editMember(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+
+      setValue("editMemberId", m.id);
+      setValue("fullName", m.fullName);
+      setValue("nationalId", m.nationalId);
+      setValue("familyCount", m.familyCount);
+      setValue("wifeName", m.wifeName);
+      setValue("wifeId", m.wifeId);
+      setValue("phone", m.phone);
+      setValue("branch", m.branch);
+
+      document.getElementById("memberFormTitle").textContent = "تعديل بيانات السجل";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteMember(id) {
+      if (!confirm("هل تريد حذف هذا السجل؟")) return;
+
+      members = members.filter(m => m.id !== id);
+      saveMembers();
+      renderAll();
+    }
+
+    function resetMemberForm() {
+      document.getElementById("memberForm").reset();
+      setValue("editMemberId", "");
+      document.getElementById("memberFormTitle").textContent = "إضافة سجل جديد";
+    }
+
+    function getFilteredEvents() {
+      const search = value("eventSearch").toLowerCase();
+
+      return events.filter(e => {
+        const text = `${e.title} ${e.type} ${e.person} ${e.place} ${e.description}`.toLowerCase();
+        return text.includes(search);
+      });
+    }
+
+    function renderEvents() {
+      const wrapper = document.getElementById("eventsList");
+      const list = getFilteredEvents();
+
+      if (!list.length) {
+        wrapper.innerHTML = `<div class="empty">لا توجد مناسبات مسجلة حتى الآن.</div>`;
+        return;
+      }
+
+      wrapper.innerHTML = list.map(e => `
+        <div class="event-card">
+          <div class="event-head">
+            <div>
+              <h4>${escapeHtml(e.title)}</h4>
+              <p>${escapeHtml(e.person || "-")} • ${escapeHtml(e.place || "-")}</p>
+            </div>
+            <span class="badge gold">${escapeHtml(e.type)}</span>
+          </div>
+
+          <p><strong>التاريخ:</strong> ${escapeHtml(e.date || "-")}</p>
+          <p>${escapeHtml(e.description || "")}</p>
+
+          <div class="actions">
+            <button class="light" onclick="editEvent('${e.id}')">تعديل</button>
+            <button class="danger" onclick="deleteEvent('${e.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function editEvent(id) {
+      const e = events.find(x => x.id === id);
+      if (!e) return;
+
+      setValue("editEventId", e.id);
+      setValue("eventTitle", e.title);
+      setValue("eventType", e.type);
+      setValue("eventDate", e.date);
+      setValue("eventPerson", e.person);
+      setValue("eventPlace", e.place);
+      setValue("eventDescription", e.description);
+
+      document.getElementById("eventFormTitle").textContent = "تعديل مناسبة";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteEvent(id) {
+      if (!confirm("هل تريد حذف هذه المناسبة؟")) return;
+
+      events = events.filter(e => e.id !== id);
+      saveEvents();
+      renderAll();
+    }
+
+    function resetEventForm() {
+      document.getElementById("eventForm").reset();
+      setValue("editEventId", "");
+      document.getElementById("eventFormTitle").textContent = "إضافة مناسبة";
+    }
+
+    function renderDashboardLists() {
+      const latestMembers = document.getElementById("latestMembers");
+
+      latestMembers.innerHTML = members.slice(0, 4).map(m => `
+        <div class="event-card">
+          <h4>${escapeHtml(m.fullName)}</h4>
+          <p>${escapeHtml(m.branch || "بدون فرع")} • عدد الأسرة: ${escapeHtml(m.familyCount || "0")}</p>
+        </div>
+      `).join("") || `<div class="empty">لا يوجد سجلات بعد.</div>`;
+
+      const latestEvents = document.getElementById("latestEvents");
+
+      latestEvents.innerHTML = events.slice(0, 4).map(e => `
+        <div class="event-card">
+          <h4>${escapeHtml(e.title)}</h4>
+          <p>${escapeHtml(e.type)} • ${escapeHtml(e.date || "بدون تاريخ")}</p>
+        </div>
+      `).join("") || `<div class="empty">لا توجد مناسبات بعد.</div>`;
+    }
+
+    function exportMembersToExcel() {
+      if (!members.length) {
+        alert("لا توجد بيانات للتصدير");
+        return;
+      }
+
+      exportMembersListToExcel(members, "كل-الفروع");
+    }
+
+    function exportFilteredMembersToExcel() {
+      const list = getFilteredMembers();
+
+      if (!list.length) {
+        alert("لا توجد بيانات معروضة للتصدير");
+        return;
+      }
+
+      exportMembersListToExcel(list, "البيانات-المعروضة");
+    }
+
+    function exportSelectedBranchToExcel() {
+      const branch = document.getElementById("exportBranchSelect").value;
+      exportBranchToExcel(branch);
+    }
+
+    function exportReportBranchToExcel() {
+      const branch = document.getElementById("reportBranchSelect").value;
+      exportBranchToExcel(branch);
+    }
+
+    function exportBranchToExcel(branch) {
+      if (branch === "all") {
+        exportMembersToExcel();
+        return;
+      }
+
+      const list = members.filter(m => m.branch === branch);
+
+      if (!list.length) {
+        alert("لا توجد بيانات داخل هذا الفرع");
+        return;
+      }
+
+      exportMembersListToExcel(list, branch);
+    }
+
+    function exportMembersListToExcel(list, fileLabel) {
+      const headers = [
+        "الاسم كامل",
+        "رقم الهوية",
+        "عدد أفراد الأسرة",
+        "اسم الزوجة",
+        "رقم هوية الزوجة",
+        "رقم التواصل",
+        "اسم الفرع",
+        "تاريخ الإدخال"
+      ];
+
+      const rows = list.map(m => [
+        m.fullName,
+        m.nationalId,
+        m.familyCount,
+        m.wifeName,
+        m.wifeId,
+        m.phone,
+        m.branch,
+        m.createdAt
+      ]);
+
+      const safeName = makeSafeFileName(fileLabel);
+      exportHtmlExcel(headers, rows, `كشف-عائلة-الشاعر-${safeName}.xls`);
+    }
+
+    function exportEventsToExcel() {
+      if (!events.length) {
+        alert("لا توجد مناسبات للتصدير");
+        return;
+      }
+
+      const headers = [
+        "عنوان المناسبة",
+        "النوع",
+        "التاريخ",
+        "الشخص / العائلة",
+        "المكان",
+        "الوصف",
+        "تاريخ الإدخال"
+      ];
+
+      const rows = events.map(e => [
+        e.title,
+        e.type,
+        e.date,
+        e.person,
+        e.place,
+        e.description,
+        e.createdAt
+      ]);
+
+      exportHtmlExcel(headers, rows, "مناسبات-عائلة-الشاعر.xls");
+    }
+
+    function exportHtmlExcel(headers, rows, filename) {
+      const html = `
+        <html dir="rtl">
+          <head>
+            <meta charset="UTF-8">
+            <style>
+              table {
+                border-collapse: collapse;
+                width: 100%;
+                direction: rtl;
+                font-family: Arial;
+              }
+
+              th {
+                background: #1765ad;
+                color: white;
+                font-weight: bold;
+              }
+
+              th, td {
+                border: 1px solid #999;
+                padding: 10px;
+                text-align: right;
+              }
+            </style>
+          </head>
+
+          <body>
+            <table>
+              <thead>
+                <tr>
+                  ${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}
+                </tr>
+              </thead>
+
+              <tbody>
+                ${rows.map(row => `
+                  <tr>
+                    ${row.map(cell => `<td>${escapeHtml(cell || "")}</td>`).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </body>
+        </html>
+      `;
+
+      downloadFile("\ufeff" + html, filename, "application/vnd.ms-excel;charset=utf-8");
+    }
+
+    function downloadBackup() {
+      const data = {
+        members,
+        events,
+        exportedAt: new Date().toLocaleString("ar")
+      };
+
+      downloadFile(
+        JSON.stringify(data, null, 2),
+        "نسخة-احتياطية-عائلة-الشاعر.json",
+        "application/json"
+      );
+    }
+
+    function deleteAllMembers() {
+      if (!confirm("سيتم حذف جميع السجلات فقط. هل أنت متأكد؟")) return;
+
+      members = [];
+      saveMembers();
+      renderAll();
+    }
+
+    function clearAllData() {
+      if (!confirm("سيتم حذف كل بيانات السجلات والمناسبات. هل أنت متأكد؟")) return;
+
+      members = [];
+      events = [];
+      saveMembers();
+      saveEvents();
+      renderAll();
+    }
+
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    function makeSafeFileName(text) {
+      return String(text)
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/[\\/:*?"<>|]/g, "")
+        .replace(/-+/g, "-");
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    if (localStorage.getItem(SESSION_KEY) === "true") {
+      openApp();
+    }
+  </script>
+</body>
+</html>
